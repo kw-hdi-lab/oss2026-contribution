@@ -1,0 +1,45 @@
+name: 기여 보고서
+description: 다른 팀 저장소에 보낸 이슈와 PR을 보고합니다. 한 사람이 하나만 올립니다.
+title: "[기여] N조 → M조"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        제목의 `N` 을 내 조, `M` 을 기여한 조 번호로 바꿉니다. 예: `[기여] 3조 → 7조`
+        이름과 학번은 적지 않습니다. 고칠 때는 새 이슈를 열지 않고 이 이슈의 본문을 고칩니다.
+  - type: dropdown
+    id: my-team
+    attributes:
+      label: 내 조
+      options: ["1조", "2조", "3조", "4조", "5조", "6조", "7조", "8조", "9조", "10조"]
+    validations:
+      required: true
+  - type: dropdown
+    id: target-team
+    attributes:
+      label: 기여한 조
+      description: 자기 팀은 안 됩니다.
+      options: ["1조", "2조", "3조", "4조", "5조", "6조", "7조", "8조", "9조", "10조"]
+    validations:
+      required: true
+  - type: input
+    id: issue-url
+    attributes:
+      label: 이슈 링크
+      placeholder: https://github.com/아이디/저장소/issues/12
+    validations:
+      required: true
+  - type: input
+    id: pr-url
+    attributes:
+      label: PR 링크
+      placeholder: https://github.com/아이디/저장소/pull/13
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 무엇을 왜 바꿨나
+      description: 어떤 문제를 발견했고 어떻게 고쳤는지 몇 줄로 적습니다.
+    validations:
+      required: true
